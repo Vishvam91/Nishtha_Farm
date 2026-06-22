@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nishtha Farm
+
+Premium organic farm website built with Next.js 15, TypeScript, Tailwind CSS, Framer Motion, and GSAP.
+
+## Tech Stack
+
+- **Next.js 15** — App Router
+- **TypeScript**
+- **Tailwind CSS v4**
+- **Framer Motion** — page transitions & scroll animations
+- **GSAP** — hero cinematic animations
+- **React Icons**
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Placeholder Assets
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All placeholder assets are clearly marked in `src/lib/constants.ts` and SVG files include `PLACEHOLDER` labels. Replace:
 
-## Learn More
+| Asset | Path |
+|-------|------|
+| Hero video | `public/videos/hero-placeholder.mp4` |
+| Farm gallery videos | `public/videos/*.mp4` |
+| Product images | `public/images/products/*.svg` → your photos |
+| Farmer photos | `public/images/farmers/*.svg` → your photos |
+| Gallery images | `public/images/gallery/*.svg` → your photos |
+| Contact details | `src/lib/constants.ts` → `SITE_CONFIG` |
+| Social links | `src/lib/constants.ts` → `SITE_CONFIG.social` |
+| Google Maps | `src/lib/constants.ts` → `mapEmbedUrl` |
 
-To learn more about Next.js, take a look at the following resources:
+## Environment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+NEXT_PUBLIC_SITE_URL=https://nishthafarm.com
+NEXT_PUBLIC_GOOGLE_MAPS_EMBED_API_KEY=your_google_maps_embed_api_key
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+If you want the contact page to use the official Google Maps embed, create a Google Maps Platform API key, enable the Maps Embed API, and set `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_API_KEY`. If the key is missing, the site falls back to the public coordinate embed.
 
-## Deploy on Vercel
+## Pages
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `/` — Home
+- `/about` — About Us
+- `/products` — Products
+- `/gallery` — Gallery
+- `/contact` — Contact
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Build
+
+```bash
+npm run build
+npm start
+```
